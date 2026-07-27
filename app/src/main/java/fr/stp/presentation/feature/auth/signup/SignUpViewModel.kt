@@ -3,11 +3,16 @@ package fr.stp.presentation.feature.auth.signup
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import fr.stp.data.exception.NotExistUserException
+import fr.stp.domain.exception.InvalidEmailException
+import fr.stp.domain.exception.InvalidEncodingException
+import fr.stp.domain.exception.InvalidNameException
+import fr.stp.domain.exception.InvalidPasswordException
+import fr.stp.domain.exception.MismatchPasswordException
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
 import fr.stp.domain.service.IFormValidator
 import fr.stp.domain.usecase.auth.SignUpUC
-
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,7 +23,7 @@ import kotlinx.coroutines.launch
  *
  * @param signUpUC SignUpUC
  * @param formValidator IFormValidator
- * @param stringProvider IStringProvider
+ * @param localizer ILocalizer
  * @param logger ILogger
  *
  * @author Jo44
@@ -28,7 +33,7 @@ import kotlinx.coroutines.launch
 class SignUpViewModel(
     private val signUpUC: SignUpUC,
     private val formValidator: IFormValidator,
-    private val stringProvider: IStringProvider,
+    private val localizer: ILocalizer,
     private val logger: ILogger
 ) : ViewModel() {
     private val tag = "Sign_Up_ViewModel"
@@ -64,10 +69,34 @@ class SignUpViewModel(
                 logger.i(tag, "Sign-up succeeded")
                 // Navigate to Around Me
                 _uiState.value = SignUpState.NavigateToAroundMe()
+            } catch (inex: InvalidNameException) {
+                // Invalid name
+                logger.e(tag, "Sign-up failed : ${inex.message}")
+                _uiState.value = SignUpState.Error(localizer.invalidName())
+            } catch (ieex: InvalidEmailException) {
+                // Invalid email
+                logger.e(tag, "Sign-up failed : ${ieex.message}")
+                _uiState.value = SignUpState.Error(localizer.invalidEmail())
+            } catch (ipex: InvalidPasswordException) {
+                // Invalid password
+                logger.e(tag, "Sign-up failed : ${ipex.message}")
+                _uiState.value = SignUpState.Error(localizer.invalidPassword())
+            } catch (iepex: InvalidEncodingException) {
+                // Invalid password encoding
+                logger.e(tag, "Sign-up failed : ${iepex.message}")
+                _uiState.value = SignUpState.Error(localizer.invalidEncoding())
+            } catch (mpex: MismatchPasswordException) {
+                // Mismatch password
+                logger.e(tag, "Sign-up failed : ${mpex.message}")
+                _uiState.value = SignUpState.Error(localizer.mismatchPassword())
+            } catch (neex: NotExistUserException) {
+                // Not exist user
+                logger.e(tag, "Sign-up failed : ${neex.message}")
+                _uiState.value = SignUpState.Error(localizer.notExistUser())
             } catch (ex: Exception) {
-                // Error
-                logger.e(tag, "Sign-up failed", ex)
-                _uiState.value = SignUpState.Error(ex.message ?: stringProvider.technicalError())
+                // Unexpected error
+                logger.e(tag, "Sign-up failed : ${ex.message}")
+                _uiState.value = SignUpState.Error(localizer.technicalError())
             }
         }
     }

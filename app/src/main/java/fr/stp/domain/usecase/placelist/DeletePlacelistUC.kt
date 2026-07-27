@@ -27,8 +27,8 @@ class DeletePlacelistUC(
         logger.i(tag, "Deleting placelist [$placelistId]")
         return try {
             placelistRepository.deletePlacelist(placelistId)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while deleting placelist [$placelistId]", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while deleting placelist [$placelistId]")
             null
         }
     }

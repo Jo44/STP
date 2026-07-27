@@ -3,8 +3,8 @@ package fr.stp.presentation.feature.offline
 import android.os.Process
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
 import fr.stp.domain.usecase.auth.CheckAPIStateUC
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
  */
 class OfflineViewModel(
     private val checkAPIStateUC: CheckAPIStateUC,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) : ViewModel() {
     private val tag = "Offline_ViewModel"

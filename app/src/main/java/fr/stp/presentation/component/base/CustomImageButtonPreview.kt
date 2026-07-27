@@ -19,7 +19,7 @@ fun CustomImageButton_Preview(before: Boolean = true) {
     AppTheme {
         CustomImageButton(
             text = "Sign in with Google",
-            image = painterResource(id = R.drawable.logo_google),
+            image = painterResource(R.drawable.logo_google),
             contentDescription = "Sign in with Google",
             onClick = { },
             before = before

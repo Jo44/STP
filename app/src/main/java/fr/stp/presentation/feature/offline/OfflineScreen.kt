@@ -117,14 +117,14 @@ fun OfflineView(
             ) {
                 // Offline image
                 Image(
-                    painter = painterResource(id = R.drawable.offline),
-                    contentDescription = stringResource(id = R.string.offline_img),
+                    painter = painterResource(R.drawable.img_offline),
+                    contentDescription = stringResource(R.string.offline_image),
                     modifier = Modifier.size(120.dp)
                 )
                 Spacer(modifier = Modifier.size(16.dp))
                 // Message
                 Text(
-                    text = stringResource(id = R.string.offline_message),
+                    text = stringResource(R.string.offline_message),
                     style = MaterialTheme.typography.bodyMedium,
                     color = ColorStyle.primary,
                     textAlign = TextAlign.Center
@@ -147,7 +147,7 @@ fun OfflineView(
                 Row {
                     // Close button
                     CustomButton(
-                        text = stringResource(id = R.string.offline_close),
+                        text = stringResource(R.string.close),
                         onClick = onCloseClick,
                         enabled = uiState !is OfflineState.Loading,
                         modifier = Modifier.width(150.dp)
@@ -155,7 +155,7 @@ fun OfflineView(
                     Spacer(modifier = Modifier.width(32.dp))
                     // Retry button
                     CustomButton(
-                        text = stringResource(id = R.string.offline_retry),
+                        text = stringResource(R.string.retry),
                         onClick = onRetryClick,
                         enabled = uiState !is OfflineState.Loading,
                         modifier = Modifier.width(150.dp)

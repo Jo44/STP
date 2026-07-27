@@ -15,15 +15,31 @@ import fr.stp.presentation.style.DarkerBlueValue
  * Screen previews
  */
 @Preview(
-    name = "Portrait",
-    widthDp = PreviewConstants.PORTRAIT_WIDTH,
-    heightDp = PreviewConstants.PORTRAIT_HEIGHT,
+    name = "Phone - EN",
+    locale = "en",
+    widthDp = PreviewConstants.SCREEN_PHONE_WIDTH,
+    heightDp = PreviewConstants.SCREEN_PHONE_HEIGHT,
     showBackground = true
 )
 @Preview(
-    name = "Landscape",
-    widthDp = PreviewConstants.LANDSCAPE_WIDTH,
-    heightDp = PreviewConstants.LANDSCAPE_HEIGHT,
+    name = "Phone - FR",
+    locale = "fr",
+    widthDp = PreviewConstants.SCREEN_PHONE_WIDTH,
+    heightDp = PreviewConstants.SCREEN_PHONE_HEIGHT,
+    showBackground = true
+)
+@Preview(
+    name = "Tablet - EN",
+    locale = "en",
+    widthDp = PreviewConstants.SCREEN_TABLET_WIDTH,
+    heightDp = PreviewConstants.SCREEN_TABLET_HEIGHT,
+    showBackground = true
+)
+@Preview(
+    name = "Tablet - FR",
+    locale = "fr",
+    widthDp = PreviewConstants.SCREEN_TABLET_WIDTH,
+    heightDp = PreviewConstants.SCREEN_TABLET_HEIGHT,
     showBackground = true
 )
 annotation class ScreenPreviews
@@ -32,7 +48,16 @@ annotation class ScreenPreviews
  * Component preview
  */
 @Preview(
-    name = "Component",
+    name = "Component - EN",
+    locale = "en",
+    widthDp = PreviewConstants.COMPONENT_WIDTH,
+    heightDp = PreviewConstants.COMPONENT_HEIGHT,
+    showBackground = true,
+    backgroundColor = DarkerBlueValue
+)
+@Preview(
+    name = "Component - FR",
+    locale = "fr",
     widthDp = PreviewConstants.COMPONENT_WIDTH,
     heightDp = PreviewConstants.COMPONENT_HEIGHT,
     showBackground = true,

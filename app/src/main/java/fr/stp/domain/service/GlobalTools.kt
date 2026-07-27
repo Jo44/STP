@@ -8,6 +8,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import kotlin.math.roundToInt
 
 /**
  * Global tools
@@ -18,6 +19,20 @@ import java.util.TimeZone
  */
 class GlobalTools {
     companion object {
+        ////////////////////////////////////////////////////////////////////////////////////////////
+        /////                                     MATH                                         /////
+        ////////////////////////////////////////////////////////////////////////////////////////////
+
+        /**
+         * Round to nearest half (0.5)
+         *
+         * @param value Float
+         * @return Float
+         */
+        fun roundToNearestHalf(value: Float): Float {
+            return (value * 2).roundToInt() / 2f
+        }
+
         ////////////////////////////////////////////////////////////////////////////////////////////
         /////                                    FORMAT                                        /////
         ////////////////////////////////////////////////////////////////////////////////////////////

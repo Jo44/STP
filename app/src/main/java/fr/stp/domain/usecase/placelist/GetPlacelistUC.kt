@@ -27,8 +27,8 @@ class GetPlacelistUC(
         logger.i(tag, "Retrieving placelist [$placelistId]")
         return try {
             placelistRepository.getPlacelist(placelistId)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving placelist [$placelistId]", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving placelist [$placelistId]")
             null
         }
     }

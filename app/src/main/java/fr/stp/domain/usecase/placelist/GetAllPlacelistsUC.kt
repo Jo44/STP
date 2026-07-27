@@ -39,8 +39,8 @@ class GetAllPlacelistsUC(
                 category = category,
                 type = type
             )
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving all placelists", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving all placelists")
             emptyList()
         }
     }

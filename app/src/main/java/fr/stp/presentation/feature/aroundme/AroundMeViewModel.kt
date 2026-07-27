@@ -2,7 +2,7 @@ package fr.stp.presentation.feature.aroundme
 
 import androidx.lifecycle.viewModelScope
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.usecase.auth.GetProfileInfoUC
 import fr.stp.presentation.core.main.MainViewModel
 import kotlinx.coroutines.launch
@@ -20,10 +20,12 @@ import kotlinx.coroutines.launch
  */
 class AroundMeViewModel(
     private val getProfileInfoUC: GetProfileInfoUC,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) : MainViewModel<AroundMeState>(AroundMeState()) {
     private val tag = "Around_Me_ViewModel"
+
+    // TODO
 
     /**
      * Navigate to Log In

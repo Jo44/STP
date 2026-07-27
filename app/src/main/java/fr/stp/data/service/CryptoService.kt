@@ -37,7 +37,7 @@ class CryptoService(
             val secretKey = keyGenerator.generateKey()
             key = secretKey.encoded
         } catch (ex: Exception) {
-            logger.e(tag, "Error while generating encryption key", ex)
+            logger.e(tag, "Error while generating encryption key")
             throw ex
         }
         return key
@@ -68,8 +68,8 @@ class CryptoService(
             System.arraycopy(encryptedBytes, 0, combined, iv.size, encryptedBytes.size)
             // Encode IV + ciphertext as Base64
             encryptedText = Base64.encodeToString(combined, Base64.NO_WRAP)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while encrypting value", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while encrypting value")
             encryptedText = "_unencrypted_$plaintext"
         }
         return encryptedText
@@ -101,8 +101,8 @@ class CryptoService(
                 cipher.init(Cipher.DECRYPT_MODE, secretKey, gcmSpec)
                 val decryptedBytes = cipher.doFinal(encryptedBytes)
                 decryptedText = String(decryptedBytes, StandardCharsets.UTF_8)
-            } catch (ex: Exception) {
-                logger.e(tag, "Error while decrypting value", ex)
+            } catch (_: Exception) {
+                logger.e(tag, "Error while decrypting value")
                 decryptedText = ""
             }
         }

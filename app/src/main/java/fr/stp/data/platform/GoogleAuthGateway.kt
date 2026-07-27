@@ -51,11 +51,4 @@ class GoogleAuthGateway(
      * @return Boolean
      */
     override fun wasUserCanceled(): Boolean = googleAuthService.wasUserCanceled()
-
-    /**
-     * Return failure reason for last sign-in attempt
-     *
-     * @return String
-     */
-    override fun getLastFailureReason(): String = googleAuthService.getLastFailureReason()
 }

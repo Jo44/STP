@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="confirm">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="close">Fermer</string>
+    <string name="retry">Actualiser</string>
+    <string name="back">Retour</string>
+    <string name="send">Envoyer</string>
+    <!-- Splash -->
+    <string name="splash_logo">Logo de Save the Place</string>
+    <!-- Offline -->
+    <string name="offline_image">Image hors-ligne</string>
+    <string name="offline_message">Le service est actuellement indisponible\nVeuillez réessayer ultérieurement</string>
+    <string name="offline_error">Le service est indisponible</string>
+    <!-- Authentication -->
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Mot de passe</string>
+    <string name="auth_show_password">Afficher le mot de passe</string>
+    <string name="auth_hide_password">Cacher le mot de passe</string>
+    <string name="auth_invalid_name">Le nom doit contenir entre 3 et 30 caractères</string>
+    <string name="auth_invalid_email">L\'email doit contenir entre 6 et 100 caractères et doit respecter le format d\'email standard</string>
+    <string name="auth_invalid_password">Le mot de passe doit contenir entre 8 et 30 caractères et au moins une lettre majuscule, une lettre minuscule, un chiffre et un symbole (@\$!%*?&amp;+-)</string>
+    <string name="auth_invalid_encoding">Le mot de passe ne peut pas être encodé. Veuillez en choisir un autre</string>
+    <string name="auth_mismatch_password">Les mots de passe ne correspondent pas</string>
+    <!-- LogIn -->
+    <string name="login_title">Connexion</string>
+    <string name="login_connect">Se connecter</string>
+    <string name="login_google_connect">Se connecter avec Google</string>
+    <string name="login_signup">Pas de compte ? S\'inscrire</string>
+    <string name="login_logo_google">Logo Google</string>
+    <string name="login_invalid_credentials">Identifiants incorrects</string>
+    <string name="login_google_canceled">Connexion Google annulée</string>
+    <string name="login_google_failed">Connexion Google échouée</string>
+    <!-- SignUp -->
+    <string name="signup_title">Inscription</string>
+    <string name="signup_name">Nom</string>
+    <string name="signup_password_confirm">Confirmation</string>
+    <string name="signup_signup">S\'inscrire</string>
+    <string name="signup_have_account">Déjà un compte ? Se connecter</string>
+    <!-- Main -->
+    <string name="main_connected">Connecté : %1$s</string>
+    <!-- Profile -->
+    <string name="profile_info_title">Informations personnelles</string>
+    <string name="profile_standard_account">Compte Utilisateur Standard</string>
+    <string name="profile_tourist_account">Compte Office de Tourisme</string>
+    <string name="profile_logout">Déconnexion</string>
+    <string name="profile_bug_report_title">Signaler un bug</string>
+    <string name="profile_bug_report_description">Aidez-nous à améliorer l\'application en signalant les problèmes que vous rencontrez</string>
+    <!-- Bug Report -->
+    <string name="bug_report_title">Signaler un problème</string>
+    <string name="bug_report_header">Aidez-nous à améliorer l\'application en signalant les bugs que vous rencontrez</string>
+    <string name="bug_report_description">Description du problème</string>
+    <string name="bug_report_description_placeholder">Décrivez le problème rencontré, les étapes pour le reproduire et tout autre détail utile</string>
+    <string name="bug_report_send">Envoyer le rapport</string>
+    <string name="bug_report_footer">Le rapport contiendra des informations sur votre appareil et les journaux de l\'application, afin de diagnostiquer le problème</string>
+    <string name="bug_report_success_message">Merci pour votre rapport.\nNous l\'examinerons dès que possible.</string>
+    <!-- Comments box -->
+    <string name="comments_title">Commentaires</string>
+    <string name="comments_title_single">Commentaire</string>
+    <string name="comments_empty">Aucun commentaire</string>
+    <string name="comments_on">le</string>
+    <string name="comments_at">à</string>
+    <!-- Photos box -->
+    <string name="photos_title">Photos</string>
+    <string name="photos_title_single">Photo</string>
+    <string name="photos_empty">Aucune photo</string>
+    <!-- Exception -->
+    <string name="exception_already_associated">La place est déjà dans la placelist</string>
+    <string name="exception_already_commented_place">Vous avez déjà commenté la place</string>
+    <string name="exception_already_commented_placelist">Vous avez déjà commenté la placelist</string>
+    <string name="exception_already_exist_user">L\'adresse email est déjà utilisée</string>
+    <string name="exception_functional">Erreur fonctionnelle</string>
+    <string name="exception_invalid_request">Requête à l\'API invalide</string>
+    <string name="exception_invalid_token">Le token est invalide</string>
+    <string name="exception_max_photo">Vous avez atteint la limite maximale de %1$d photos</string>
+    <string name="exception_max_place_by_placelist">Vous avez atteint la limite maximale de %1$d places dans cette placelist</string>
+    <string name="exception_max_place">Vous avez atteint la limite maximale de %1$d places</string>
+    <string name="exception_max_placelist">Vous avez atteint la limite maximale de %1$d placelists</string>
+    <string name="exception_not_associated">La place n\'est pas dans la placelist</string>
+    <string name="exception_not_exist_comment">Le commentaire n\'existe pas</string>
+    <string name="exception_not_exist_photo">La photo n\'existe pas</string>
+    <string name="exception_not_exist_place">La place n\'existe pas</string>
+    <string name="exception_not_exist_placelist">La placelist n\'existe pas</string>
+    <string name="exception_not_exist_user">L\'utilisateur n\'existe pas</string>
+    <string name="exception_restricted_access">Accès non autorisé</string>
+    <string name="exception_technical">Erreur technique</string>
+    <string name="exception_timeout">Requête expirée</string>
+    <string name="exception_unavailable">Service indisponible</string>
+    <string name="exception_unexpected">Une erreur technique est survenue</string>
+    <string name="exception_unknown">Une erreur inconnue est survenue</string>
+</resources>

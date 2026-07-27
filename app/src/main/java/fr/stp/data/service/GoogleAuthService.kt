@@ -83,23 +83,23 @@ class GoogleAuthService(
                 initSuccess = true
                 lastFailureReason = FAILURE_NONE
                 logger.i(tag, "Credential retrieved successfully")
-            } catch (ncex: NoCredentialException) {
+            } catch (_: NoCredentialException) {
                 // No suitable credential is available for this account / device
                 lastFailureReason = FAILURE_NO_CREDENTIAL
-                logger.e(tag, "No credential available", ncex)
+                logger.e(tag, "No credential available")
                 lastCredentialResponse = null
                 initSuccess = false
-            } catch (gccex: GetCredentialCancellationException) {
+            } catch (_: GetCredentialCancellationException) {
                 // User canceled Google authentication
                 lastFailureReason = FAILURE_CANCELED
-                logger.e(tag, "User canceled Google authentication", gccex)
+                logger.e(tag, "User canceled Google authentication")
                 userCanceled = true
                 lastCredentialResponse = null
                 initSuccess = false
-            } catch (ex: Exception) {
+            } catch (_: Exception) {
                 // Unexpected error while retrieving credential
                 lastFailureReason = FAILURE_UNKNOWN
-                logger.e(tag, "Unexpected error while retrieving credential", ex)
+                logger.e(tag, "Unexpected error while retrieving credential")
                 lastCredentialResponse = null
                 initSuccess = false
             }
@@ -148,12 +148,12 @@ class GoogleAuthService(
                         // Extract Google ID token from response
                         googleIdToken = extractGoogleIdTokenFromCredential(response)
                     }
-                } catch (gccex: GetCredentialCancellationException) {
+                } catch (_: GetCredentialCancellationException) {
                     // User canceled Google ID token retrieval
-                    logger.e(tag, "User canceled Google ID token retrieval", gccex)
+                    logger.e(tag, "User canceled Google ID token retrieval")
                     userCanceled = true
-                } catch (ex: Exception) {
-                    logger.e(tag, "Error while retrieving Google ID token", ex)
+                } catch (_: Exception) {
+                    logger.e(tag, "Error while retrieving Google ID token")
                 }
             } else {
                 // User already canceled flow
@@ -189,8 +189,8 @@ class GoogleAuthService(
                         GoogleIdTokenCredential.createFrom(credential.data)
                     googleIdToken = googleIdTokenCredential.idToken
                     logger.i(tag, "Google ID token retrieved successfully")
-                } catch (ex: Exception) {
-                    logger.e(tag, "Error while extracting Google ID token", ex)
+                } catch (_: Exception) {
+                    logger.e(tag, "Error while extracting Google ID token")
                 }
             } else {
                 logger.e(tag, "Unexpected credential type: ${credential.javaClass.simpleName}")

@@ -299,7 +299,7 @@ private fun UserInfoCard(
             ) {
                 Icon(
                     imageVector = Icons.Default.Email,
-                    contentDescription = "Email",
+                    contentDescription = stringResource(R.string.auth_email),
                     modifier = Modifier.padding(end = 15.dp),
                     tint = MaterialTheme.colorScheme.primary
                 )
@@ -369,7 +369,7 @@ private fun ProfileBugReportCard(onBugReportClick: () -> Unit) {
         ) {
             // Title
             Text(
-                text = stringResource(R.string.profile_card_bug_report_title),
+                text = stringResource(R.string.profile_bug_report_title),
                 style = MaterialTheme.typography.headlineMedium
             )
             Spacer(modifier = Modifier.height(8.dp))
@@ -388,7 +388,7 @@ private fun ProfileBugReportCard(onBugReportClick: () -> Unit) {
                 )
                 Column {
                     Text(
-                        text = stringResource(R.string.profile_card_bug_report_description),
+                        text = stringResource(R.string.profile_bug_report_description),
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }

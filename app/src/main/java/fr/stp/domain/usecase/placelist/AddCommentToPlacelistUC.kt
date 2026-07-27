@@ -3,7 +3,7 @@ package fr.stp.domain.usecase.placelist
 import fr.stp.domain.exception.FunctionalException
 import fr.stp.domain.model.resource.Comment
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.repository.IPlacelistRepository
 
 /**
@@ -16,7 +16,7 @@ import fr.stp.domain.repository.IPlacelistRepository
 class AddCommentToPlacelistUC(
     private val canAddCommentToPlacelistUC: CanAddCommentToPlacelistUC,
     private val placelistRepository: IPlacelistRepository,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) {
     private val tag = "Add_Comment_To_Placelist_UC"
@@ -35,11 +35,8 @@ class AddCommentToPlacelistUC(
                 throw FunctionalException(stringProvider.alreadyCommentedPlacelist())
             }
             placelistRepository.addComment(placelistId, comment)
-        } catch (ex: FunctionalException) {
-            logger.i(tag, "Adding comment failed : ${ex.message}", ex)
-            throw ex
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while adding comment", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while adding comment")
             null
         }
     }

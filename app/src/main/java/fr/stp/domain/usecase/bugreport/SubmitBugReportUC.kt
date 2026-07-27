@@ -27,7 +27,7 @@ class SubmitBugReportUC(
             bugReportRepository.sendBugReport(description)
             logger.i(tag, "Bug report submitted")
         } catch (ex: Exception) {
-            logger.e(tag, "Error while submitting bug report", ex)
+            logger.e(tag, "Error while submitting bug report")
             throw ex
         }
     }

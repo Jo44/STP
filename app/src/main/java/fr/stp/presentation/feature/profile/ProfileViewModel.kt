@@ -3,7 +3,7 @@ package fr.stp.presentation.feature.profile
 import androidx.lifecycle.viewModelScope
 import fr.stp.domain.model.auth.ProfileInfo
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.usecase.auth.GetProfileInfoUC
 import fr.stp.domain.usecase.auth.LogOutUC
 import fr.stp.presentation.core.main.MainViewModel
@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 class ProfileViewModel(
     private val getProfileInfoUC: GetProfileInfoUC,
     private val logOutUC: LogOutUC,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) : MainViewModel<ProfileState>(ProfileState.Initial) {
     private val tag = "Profile_ViewModel"

@@ -186,7 +186,7 @@ fun SignUpView(
             ) {
                 // Title
                 Text(
-                    text = stringResource(id = R.string.signup_title),
+                    text = stringResource(R.string.signup_title),
                     style = MaterialTheme.typography.headlineMedium
                 )
                 Spacer(modifier = Modifier.height(32.dp))
@@ -325,14 +325,14 @@ private fun FieldsBloc(
         textStyle = MaterialTheme.typography.bodyMedium,
         label = {
             Text(
-                text = stringResource(id = R.string.signup_name),
+                text = stringResource(R.string.signup_name),
                 style = MaterialTheme.typography.bodyMedium
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Person,
-                contentDescription = stringResource(id = R.string.signup_name)
+                contentDescription = stringResource(R.string.signup_name)
             )
         },
         singleLine = true,
@@ -350,14 +350,14 @@ private fun FieldsBloc(
         textStyle = MaterialTheme.typography.bodyMedium,
         label = {
             Text(
-                text = stringResource(id = R.string.auth_email),
+                text = stringResource(R.string.auth_email),
                 style = MaterialTheme.typography.bodyMedium
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Email,
-                contentDescription = stringResource(id = R.string.auth_email)
+                contentDescription = stringResource(R.string.auth_email)
             )
         },
         singleLine = true,
@@ -375,23 +375,21 @@ private fun FieldsBloc(
         textStyle = MaterialTheme.typography.bodyMedium,
         label = {
             Text(
-                text = stringResource(id = R.string.auth_password),
+                text = stringResource(R.string.auth_password),
                 style = MaterialTheme.typography.bodyMedium
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Lock,
-                contentDescription = stringResource(id = R.string.auth_password)
+                contentDescription = stringResource(R.string.auth_password)
             )
         },
         trailingIcon = {
             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                 Icon(
                     imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = if (passwordVisible) stringResource(id = R.string.auth_hide_password) else stringResource(
-                        id = R.string.auth_show_password
-                    )
+                    contentDescription = if (passwordVisible) stringResource(R.string.auth_hide_password) else stringResource(R.string.auth_show_password)
                 )
             }
         },
@@ -411,23 +409,21 @@ private fun FieldsBloc(
         textStyle = MaterialTheme.typography.bodyMedium,
         label = {
             Text(
-                text = stringResource(id = R.string.signup_password_confirm),
+                text = stringResource(R.string.signup_password_confirm),
                 style = MaterialTheme.typography.bodyMedium
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Lock,
-                contentDescription = stringResource(id = R.string.signup_password_confirm)
+                contentDescription = stringResource(R.string.signup_password_confirm)
             )
         },
         trailingIcon = {
             IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
                 Icon(
                     imageVector = if (confirmPasswordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = if (confirmPasswordVisible) stringResource(id = R.string.auth_hide_password) else stringResource(
-                        id = R.string.auth_show_password
-                    )
+                    contentDescription = if (confirmPasswordVisible) stringResource(R.string.auth_hide_password) else stringResource(R.string.auth_show_password)
                 )
             }
         },
@@ -464,7 +460,7 @@ private fun ButtonsBloc(
 ) {
     // Sign Up button
     CustomButton(
-        text = stringResource(id = R.string.signup_signup),
+        text = stringResource(R.string.signup_signup),
         onClick = {
             onSignUpClick(
                 name,
@@ -481,7 +477,7 @@ private fun ButtonsBloc(
     Spacer(modifier = Modifier.height(20.dp))
     // Log In button
     CustomButton(
-        text = stringResource(id = R.string.signup_have_account),
+        text = stringResource(R.string.signup_have_account),
         onClick = onLogInClick,
         enabled = uiState !is SignUpState.Loading,
         modifier = Modifier.fillMaxWidth()

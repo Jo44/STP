@@ -176,7 +176,7 @@ fun LogInView(
             ) {
                 // Title
                 Text(
-                    text = stringResource(id = R.string.login_title),
+                    text = stringResource(R.string.login_title),
                     style = MaterialTheme.typography.headlineMedium
                 )
                 Spacer(modifier = Modifier.height(32.dp))
@@ -296,14 +296,14 @@ private fun FieldsBloc(
         textStyle = MaterialTheme.typography.bodyMedium,
         label = {
             Text(
-                text = stringResource(id = R.string.auth_email),
+                text = stringResource(R.string.auth_email),
                 style = MaterialTheme.typography.bodyMedium
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Email,
-                contentDescription = stringResource(id = R.string.auth_email)
+                contentDescription = stringResource(R.string.auth_email)
             )
         },
         singleLine = true,
@@ -321,23 +321,21 @@ private fun FieldsBloc(
         textStyle = MaterialTheme.typography.bodyMedium,
         label = {
             Text(
-                text = stringResource(id = R.string.auth_password),
+                text = stringResource(R.string.auth_password),
                 style = MaterialTheme.typography.bodyMedium
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Lock,
-                contentDescription = stringResource(id = R.string.auth_password)
+                contentDescription = stringResource(R.string.auth_password)
             )
         },
         trailingIcon = {
             IconButton(onClick = { passwordVisible = !passwordVisible }) {
                 Icon(
                     imageVector = if (passwordVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                    contentDescription = if (passwordVisible) stringResource(id = R.string.auth_hide_password) else stringResource(
-                        id = R.string.auth_show_password
-                    )
+                    contentDescription = if (passwordVisible) stringResource(R.string.auth_hide_password) else stringResource(R.string.auth_show_password)
                 )
             }
         },
@@ -372,7 +370,7 @@ private fun ButtonsBloc(
 ) {
     // Log In button (classical flow)
     CustomButton(
-        text = stringResource(id = R.string.login_connect),
+        text = stringResource(R.string.login_connect),
         onClick = { onLogInClick(email, password) },
         enabled = email.isNotBlank() && password.isNotBlank() && uiState !is LogInState.Loading,
         modifier = Modifier
@@ -382,9 +380,9 @@ private fun ButtonsBloc(
     Spacer(modifier = Modifier.height(20.dp))
     // Log In button (Google flow)
     CustomImageButton(
-        text = stringResource(id = R.string.login_google_connect),
-        image = painterResource(id = R.drawable.logo_google),
-        contentDescription = stringResource(id = R.string.login_logo_google),
+        text = stringResource(R.string.login_google_connect),
+        image = painterResource(R.drawable.logo_google),
+        contentDescription = stringResource(R.string.login_logo_google),
         onClick = { onLogInGoogleClick() },
         enabled = uiState !is LogInState.Loading,
         modifier = Modifier
@@ -394,7 +392,7 @@ private fun ButtonsBloc(
     Spacer(modifier = Modifier.height(20.dp))
     // Sign Up button
     CustomButton(
-        text = stringResource(id = R.string.login_signup),
+        text = stringResource(R.string.login_signup),
         onClick = onSignUpClick,
         enabled = uiState !is LogInState.Loading,
         modifier = Modifier

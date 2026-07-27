@@ -91,7 +91,7 @@ class APIService(
                     context
                 )
             } catch (ex: Exception) {
-                logger.e(tag, "Error while parsing custom API error", ex)
+                logger.e(tag, "Error while parsing custom API error")
                 exception =
                     InvalidRequestException(context.getString(R.string.exception_invalid_request))
             }

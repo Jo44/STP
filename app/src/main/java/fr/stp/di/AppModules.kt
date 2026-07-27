@@ -17,7 +17,7 @@ import fr.stp.data.platform.GeoLocPermission
 import fr.stp.data.platform.GoogleAuthGateway
 import fr.stp.data.platform.Logger
 import fr.stp.data.platform.QuotaLimits
-import fr.stp.data.platform.StringProvider
+import fr.stp.data.platform.Localizer
 import fr.stp.data.platform.UserPreference
 import fr.stp.data.repository.AuthRepository
 import fr.stp.data.repository.BugReportRepository
@@ -35,7 +35,7 @@ import fr.stp.domain.platform.IGeoLocPermission
 import fr.stp.domain.platform.IGoogleAuthGateway
 import fr.stp.domain.platform.ILogger
 import fr.stp.domain.platform.IQuotaLimits
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.platform.IUserPreference
 import fr.stp.domain.repository.IAuthRepository
 import fr.stp.domain.repository.IBugReportRepository
@@ -123,7 +123,7 @@ val AppModules = module {
     singleOf(::GoogleAuthService) { bind<IGoogleAuthService>() }
     singleOf(::LogCollector) { bind<ILogCollector>() }
     singleOf(::QuotaLimits) { bind<IQuotaLimits>() }
-    singleOf(::StringProvider) { bind<IStringProvider>() }
+    singleOf(::Localizer) { bind<ILocalizer>() }
 
     // Temporary HTTP client
     single(qualifier = named("tempHTTPClient")) {

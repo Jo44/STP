@@ -30,7 +30,7 @@ fun RootContainer(
 ) {
     // Navigation controller
     val navController = rememberNavController()
-    // Background state (blur or not)
+    // Background state
     val backgroundState = remember { BackgroundState() }
     // Theme
     AppTheme {

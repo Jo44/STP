@@ -19,7 +19,7 @@ fun AppTheme(
 ) {
     // Transparent system bars
     TransparentSystemBars()
-    // Material 3 theme
+    // Material theme
     MaterialTheme(
         colorScheme = ColorStyle,
         typography = TypoStyle,

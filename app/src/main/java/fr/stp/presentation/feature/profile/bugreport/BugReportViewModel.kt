@@ -3,7 +3,7 @@ package fr.stp.presentation.feature.profile.bugreport
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.viewModelScope
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.service.IFormValidator
 import fr.stp.domain.usecase.bugreport.SubmitBugReportUC
 import fr.stp.presentation.core.main.MainViewModel
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
 class BugReportViewModel(
     private val submitBugReportUC: SubmitBugReportUC,
     private val formValidator: IFormValidator,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) : MainViewModel<BugReportState>(BugReportState.Initial) {
     private val tag = "BugReport_ViewModel"
@@ -49,8 +49,8 @@ class BugReportViewModel(
                 logger.i(tag, "Bug report sent")
                 mainUiState.value = BugReportState.Success(stringProvider.bugReportSuccess())
             } catch (ex: Exception) {
-                // Error
-                logger.e(tag, "Bug report failed", ex)
+                // Unexpected error
+                logger.e(tag, "Bug report failed")
                 mainUiState.value =
                     BugReportState.Error(ex.message ?: stringProvider.technicalError())
             }

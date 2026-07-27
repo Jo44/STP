@@ -28,8 +28,8 @@ class LogOutUC(
         if (!refreshToken.isNullOrBlank()) {
             try {
                 authRepository.logout(refreshToken)
-            } catch (ex: Exception) {
-                logger.e(tag, "Error while notifying API of logout", ex)
+            } catch (_: Exception) {
+                logger.e(tag, "Error while notifying API of logout")
             }
         }
         // Always clear local data

@@ -32,6 +32,10 @@ class FormValidator : IFormValidator {
         if (!isValidPassword(password)) {
             throw InvalidPasswordException("Invalid password")
         }
+        // Ensure password can be encoded
+        if (GlobalTools.encode(password).isNullOrEmpty()) {
+            throw InvalidEncodingException("Invalid password encoding")
+        }
     }
 
     /**

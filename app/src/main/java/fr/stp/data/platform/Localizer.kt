@@ -2,18 +2,125 @@ package fr.stp.data.platform
 
 import android.content.Context
 import fr.stp.R
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 
 /**
- * String provider implementation
+ * Localizer implementation
  *
  * @author Jo44
  * @version 1.0 (24/05/2026)
  * @since 24/05/2026
  */
-class StringProvider(
+class Localizer(
     private val context: Context
-) : IStringProvider {
+) : ILocalizer {
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+    /////                                       OFFLINE                                        /////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
+    /**
+     * Offline error message
+     *
+     * @return String
+     */
+    override fun offlineError(): String =
+        context.getString(R.string.offline_error)
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+    /////                                   AUTHENTICATION                                     /////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
+    /**
+     * Invalid name message
+     *
+     * @return String
+     */
+    override fun invalidName(): String = context.getString(R.string.auth_invalid_name)
+
+    /**
+     * Invalid email message
+     *
+     * @return String
+     */
+    override fun invalidEmail(): String = context.getString(R.string.auth_invalid_email)
+
+    /**
+     * Invalid password message
+     *
+     * @return String
+     */
+    override fun invalidPassword(): String = context.getString(R.string.auth_invalid_password)
+
+    /**
+     * Invalid encoding message
+     *
+     * @return String
+     */
+    override fun invalidEncoding(): String = context.getString(R.string.auth_invalid_encoding)
+
+    /**
+     * Mismatch password message
+     *
+     * @return String
+     */
+    override fun mismatchPassword(): String = context.getString(R.string.auth_mismatch_password)
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+    /////                                        LOGIN                                         /////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
+    /**
+     * Invalid credentials message
+     *
+     * @return String
+     */
+    override fun invalidCredentials(): String =
+        context.getString(R.string.login_invalid_credentials)
+
+    /**
+     * Google login canceled message
+     *
+     * @return String
+     */
+    override fun loginGoogleCanceled(): String =
+        context.getString(R.string.login_google_canceled)
+
+    /**
+     * Google login failed message
+     *
+     * @return String
+     */
+    override fun loginGoogleFailed(): String =
+        context.getString(R.string.login_google_failed)
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+    /////                                        SIGNUP                                        /////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // TODO
+
+    /**
+     * Connected message
+     *
+     * @param userName String
+     * @return String
+     */
+    override fun connected(userName: String): String =
+        context.getString(R.string.main_connected, userName)
+
+    /**
+     * Bug report success message
+     *
+     * @return String
+     */
+    override fun bugReportSuccess(): String =
+        context.getString(R.string.bug_report_success_message)
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+    /////                                     EXCEPTIONS                                       /////
+    ////////////////////////////////////////////////////////////////////////////////////////////////
+
     /**
      * Already associated exception message
      *
@@ -176,66 +283,16 @@ class StringProvider(
     override fun unavailable(): String = context.getString(R.string.exception_unavailable)
 
     /**
+     * Unexpected error exception message
+     *
+     * @return String
+     */
+    override fun unexpectedError(): String = context.getString(R.string.exception_unexpected)
+
+    /**
      * Unknown error exception message
      *
      * @return String
      */
     override fun unknownError(): String = context.getString(R.string.exception_unknown)
-
-    /**
-     * Unrecognized user exception message
-     *
-     * @return String
-     */
-    override fun unrecognizedUser(): String =
-        context.getString(R.string.exception_unrecognized_user)
-
-    /**
-     * Connected message
-     *
-     * @param userName String
-     * @return String
-     */
-    override fun connected(userName: String): String =
-        context.getString(R.string.main_connected, userName)
-
-    /**
-     * Bug report success message
-     *
-     * @return String
-     */
-    override fun bugReportSuccess(): String =
-        context.getString(R.string.bug_report_success_message)
-
-    /**
-     * Google login canceled message
-     *
-     * @return String
-     */
-    override fun loginGoogleCanceled(): String =
-        context.getString(R.string.login_google_canceled)
-
-    /**
-     * Google login not available message
-     *
-     * @return String
-     */
-    override fun loginGoogleNotAvailable(): String =
-        context.getString(R.string.login_google_not_available)
-
-    /**
-     * Google login failed message
-     *
-     * @return String
-     */
-    override fun loginGoogleFailed(): String =
-        context.getString(R.string.login_google_failed)
-
-    /**
-     * Offline error message
-     *
-     * @return String
-     */
-    override fun offlineError(): String =
-        context.getString(R.string.offline_error)
 }

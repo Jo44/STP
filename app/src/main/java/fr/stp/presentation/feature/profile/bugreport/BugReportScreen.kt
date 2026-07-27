@@ -177,7 +177,7 @@ fun BugReportView(
                     )
                     Spacer(modifier = Modifier.widthIn(16.dp))
                     Text(
-                        text = stringResource(R.string.bug_report_header),
+                        text = stringResource(R.string.bug_report_title),
                         style = MaterialTheme.typography.headlineMedium,
                     )
                     Spacer(modifier = Modifier.widthIn(16.dp))
@@ -188,9 +188,9 @@ fun BugReportView(
                     )
                 }
                 Spacer(modifier = Modifier.height(32.dp))
-                // Message
+                // Header
                 Text(
-                    text = stringResource(R.string.bug_report_subheader),
+                    text = stringResource(R.string.bug_report_header),
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center
                 )
@@ -223,7 +223,7 @@ fun BugReportView(
                 Spacer(modifier = Modifier.height(32.dp))
                 // Send button
                 CustomIconButton(
-                    text = stringResource(id = R.string.bug_report_send),
+                    text = stringResource(R.string.bug_report_send),
                     icon = Icons.AutoMirrored.Filled.Send,
                     contentDescription = stringResource(R.string.send),
                     onClick = onSendClick,
@@ -235,7 +235,7 @@ fun BugReportView(
                 Spacer(modifier = Modifier.height(16.dp))
                 // Back button
                 CustomButton(
-                    text = stringResource(id = R.string.back),
+                    text = stringResource(R.string.back),
                     onClick = onBackClick,
                     enabled = uiState !is BugReportState.Loading,
                     modifier = Modifier
@@ -243,9 +243,9 @@ fun BugReportView(
                         .height(50.dp)
                 )
                 Spacer(modifier = Modifier.height(32.dp))
-                // Legal information
+                // Footer
                 Text(
-                    text = stringResource(R.string.bug_report_info),
+                    text = stringResource(R.string.bug_report_footer),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center

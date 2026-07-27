@@ -51,8 +51,8 @@ class GetAllPlacesUC(
                 toLat = toLat,
                 toLong = toLong
             )
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving all places", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving all places")
             emptyList()
         }
     }

@@ -64,7 +64,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Around Me tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.around_me),
+                    painter = painterResource(R.drawable.navbar_around_me),
                     contentDescription = "Around Me",
                     modifier = Modifier
                         .weight(0.15f)
@@ -75,7 +75,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Collection tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.collection),
+                    painter = painterResource(R.drawable.navbar_collection),
                     contentDescription = "Collection",
                     modifier = Modifier
                         .weight(0.15f)
@@ -86,7 +86,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Community tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.community),
+                    painter = painterResource(R.drawable.navbar_community),
                     contentDescription = "Community",
                     modifier = Modifier
                         .weight(0.15f)
@@ -97,7 +97,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Profile tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.profile),
+                    painter = painterResource(R.drawable.navbar_profile),
                     contentDescription = "Profil",
                     modifier = Modifier
                         .weight(0.15f)
@@ -132,7 +132,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Around Me tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.around_me),
+                    painter = painterResource(R.drawable.navbar_around_me),
                     contentDescription = "Around Me",
                     modifier = Modifier
                         .weight(0.15f)
@@ -143,7 +143,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Collection tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.collection),
+                    painter = painterResource(R.drawable.navbar_collection),
                     contentDescription = "Collection",
                     modifier = Modifier
                         .weight(0.15f)
@@ -154,7 +154,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Community tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.community),
+                    painter = painterResource(R.drawable.navbar_community),
                     contentDescription = "Community",
                     modifier = Modifier
                         .weight(0.15f)
@@ -165,7 +165,7 @@ fun NavBar(
                 Spacer(modifier = Modifier.weight(0.08f))
                 // Profile tab icon
                 Image(
-                    painter = painterResource(id = R.drawable.profile),
+                    painter = painterResource(R.drawable.navbar_profile),
                     contentDescription = "Profil",
                     modifier = Modifier
                         .weight(0.15f)

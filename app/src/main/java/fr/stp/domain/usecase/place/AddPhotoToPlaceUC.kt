@@ -4,7 +4,7 @@ import fr.stp.domain.exception.FunctionalException
 import fr.stp.domain.model.resource.Photo
 import fr.stp.domain.platform.ILogger
 import fr.stp.domain.platform.IQuotaLimits
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.repository.IPlaceRepository
 
 /**
@@ -18,7 +18,7 @@ class AddPhotoToPlaceUC(
     private val canAddPhotoToPlaceUC: CanAddPhotoToPlaceUC,
     private val placeRepository: IPlaceRepository,
     private val quotaLimits: IQuotaLimits,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) {
     private val tag = "Add_Photo_To_Place_UC"
@@ -38,11 +38,8 @@ class AddPhotoToPlaceUC(
                 throw FunctionalException(stringProvider.maxPhoto(limit))
             }
             placeRepository.addPhoto(placeId, photo)
-        } catch (ex: FunctionalException) {
-            logger.i(tag, "Adding photo failed : ${ex.message}", ex)
-            throw ex
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while adding photo", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while adding photo")
             null
         }
     }

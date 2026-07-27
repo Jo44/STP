@@ -27,8 +27,8 @@ class UpdatePlaceUC(
         logger.i(tag, "Updating place [${place.id}]")
         return try {
             placeRepository.updatePlace(place)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while updating place [${place.id}]", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while updating place [${place.id}]")
             null
         }
     }

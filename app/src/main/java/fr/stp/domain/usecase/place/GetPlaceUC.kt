@@ -27,8 +27,8 @@ class GetPlaceUC(
         logger.i(tag, "Retrieving place [$placeId]")
         return try {
             placeRepository.getPlace(placeId)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving place [$placeId]", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving place [$placeId]")
             null
         }
     }

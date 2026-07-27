@@ -95,14 +95,14 @@ class UserPreference(
         return try {
             context.dataStore.data
                 .catch { ex ->
-                    logger.e(tag, "Error while reading stored preferences", ex)
+                    logger.e(tag, "Error while reading stored preferences")
                     throw ex
                 }
                 .map { preferences ->
                     preferences[key] ?: defaultValue
                 }
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving a stored preference value", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving a stored preference value")
             flowOf(defaultValue)
         }
     }
@@ -291,8 +291,8 @@ class UserPreference(
                     }
                 }
             }
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving the JWT", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving the JWT")
         }
         return result
     }
@@ -342,8 +342,8 @@ class UserPreference(
                     }
                 }
             }
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving the STPT", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving the STPT")
         }
         return result
     }
@@ -390,8 +390,8 @@ class UserPreference(
                     logger.i(tag, "Refresh token expired")
                 }
             }
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving the refresh token", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving the refresh token")
         }
         return result
     }

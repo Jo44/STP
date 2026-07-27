@@ -66,7 +66,7 @@ class BugReportRepository(
                     is FunctionalException -> throw ex
                     else -> {
                         val errorMessage = "Error while sending bug report"
-                        logger.e(tag, errorMessage, ex)
+                        logger.e(tag, errorMessage)
                         throw FunctionalException(errorMessage)
                     }
                 }

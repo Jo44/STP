@@ -13,6 +13,7 @@ import fr.stp.presentation.model.place.PlaceSummary
  * @since 24/05/2026
  */
 data class AroundMeState(
+    // TODO : clean
     val mode: AroundMeDisplayMode = AroundMeDisplayMode.EXPLORE,
     val markers: List<PlaceSummary> = emptyList(),
     val selectedPlaceLite: PlaceLite? = null,
@@ -20,7 +21,8 @@ data class AroundMeState(
     val fullPhotos: List<PhotoFull>? = null,
     val isLoadingMap: Boolean = false,
     val isLoadingPlace: Boolean = false,
-    val isLoadingDetails: Boolean = false,
+    val isLoadingComments: Boolean = false,
+    val isLoadingPhotos: Boolean = false,
     val error: String? = null,
     val message: String? = null,
     val navigateToLogIn: Boolean = false

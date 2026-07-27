@@ -18,7 +18,6 @@ import fr.stp.data.exception.NotExistPhotoException
 import fr.stp.data.exception.NotExistPlaceException
 import fr.stp.data.exception.NotExistPlacelistException
 import fr.stp.data.exception.NotExistUserException
-import fr.stp.data.exception.UnrecognizedUserException
 import fr.stp.domain.exception.FunctionalException
 import fr.stp.domain.exception.TechnicalException
 import fr.stp.domain.exception.UnknownException
@@ -161,11 +160,7 @@ class APIErrorMapper(
             ),
             "NOT_EXIST_USER" to Pair(R.string.exception_not_exist_user, ::NotExistUserException),
             "TECHNICAL_ERROR" to Pair(R.string.exception_technical, ::TechnicalException),
-            "UNKNOWN_ERROR" to Pair(R.string.exception_unknown, ::UnknownException),
-            "UNRECOGNISED_USER" to Pair(
-                R.string.exception_unrecognized_user,
-                ::UnrecognizedUserException
-            )
+            "UNKNOWN_ERROR" to Pair(R.string.exception_unknown, ::UnknownException)
         )
     }
 }

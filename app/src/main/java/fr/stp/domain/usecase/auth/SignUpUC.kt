@@ -2,7 +2,7 @@ package fr.stp.domain.usecase.auth
 
 import fr.stp.domain.exception.UnknownException
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.platform.IUserPreference
 import fr.stp.domain.repository.IAuthRepository
 import fr.stp.domain.service.GlobalTools
@@ -16,7 +16,7 @@ import fr.stp.domain.service.GlobalTools
  */
 class SignUpUC(
     private val authRepository: IAuthRepository,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val userPreference: IUserPreference,
     private val logger: ILogger
 ) {
@@ -37,8 +37,8 @@ class SignUpUC(
                 ?: throw UnknownException(stringProvider.unknownError())
             logger.i(tag, "User [${user.name}] registered")
             userPreference.persistUser(user)
-        } catch (ex: Exception) {
-            logger.e(tag, "User registration failed", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "User registration failed")
         }
     }
 }

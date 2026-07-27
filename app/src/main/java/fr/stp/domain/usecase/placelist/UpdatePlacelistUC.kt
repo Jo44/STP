@@ -27,8 +27,8 @@ class UpdatePlacelistUC(
         logger.i(tag, "Updating placelist [${placelist.id}]")
         return try {
             placelistRepository.updatePlacelist(placelist)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while updating placelist [${placelist.id}]", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while updating placelist [${placelist.id}]")
             null
         }
     }

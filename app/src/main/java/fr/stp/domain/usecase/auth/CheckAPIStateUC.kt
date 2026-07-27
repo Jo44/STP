@@ -26,8 +26,8 @@ class CheckAPIStateUC(
         val available = try {
             val online = authRepository.getState()?.online ?: false
             online
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while checking API state", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while checking API state")
             false
         }
         if (available) logger.i(tag, "API state : online")

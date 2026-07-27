@@ -9,7 +9,6 @@ import fr.stp.domain.service.ILogCollector
 import java.io.BufferedReader
 import java.io.File
 import java.io.FileWriter
-import java.io.IOException
 import java.io.InputStreamReader
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -59,8 +58,8 @@ class LogCollector(
                 try {
                     // Continuously drain Logcat while enabled
                     collectLogs()
-                } catch (ex: Exception) {
-                    logger.e(tag, "Error while collecting logs", ex)
+                } catch (_: Exception) {
+                    logger.e(tag, "Error while collecting logs")
                 }
             }.start()
             logger.i(tag, "Log collection started")
@@ -73,31 +72,27 @@ class LogCollector(
      * @return Unit
      */
     private fun collectLogs() {
-        try {
-            // Execute logcat dump command
-            val process = Runtime.getRuntime().exec("logcat -d")
-            // Wrap process output stream for line-by-line reading
-            val bufferedReader = BufferedReader(InputStreamReader(process.inputStream))
-            // Write device information at top of log file
-            FileWriter(logFile, true).use { writer ->
-                writer.append(getDeviceInfos())
-            }
-            // Read log lines and filter them
-            var line = bufferedReader.readLine()
-            FileWriter(logFile, true).use { writer ->
-                while (line != null && isCollecting) {
-                    // Keep lines that belong to this package or process id
-                    if (line.contains(context.packageName) || line.contains(" $processId ")) {
-                        writer.append(line).append('\n')
-                    }
-                    line = bufferedReader.readLine()
-                }
-            }
-            // Close reader when finished
-            bufferedReader.close()
-        } catch (ioex: IOException) {
-            logger.e(tag, "Error while collecting logs", ioex)
+        // Execute logcat dump command
+        val process = Runtime.getRuntime().exec("logcat -d")
+        // Wrap process output stream for line-by-line reading
+        val bufferedReader = BufferedReader(InputStreamReader(process.inputStream))
+        // Write device information at top of log file
+        FileWriter(logFile, true).use { writer ->
+            writer.append(getDeviceInfos())
         }
+        // Read log lines and filter them
+        var line = bufferedReader.readLine()
+        FileWriter(logFile, true).use { writer ->
+            while (line != null && isCollecting) {
+                // Keep lines that belong to this package or process id
+                if (line.contains(context.packageName) || line.contains(" $processId ")) {
+                    writer.append(line).append('\n')
+                }
+                line = bufferedReader.readLine()
+            }
+        }
+        // Close reader when finished
+        bufferedReader.close()
     }
 
     /**
@@ -115,8 +110,8 @@ class LogCollector(
             info.append("Android version: ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})\n")
             info.append("App version: ${context.getString(R.string.app_version)}\n")
             info.append("====================================\n\n")
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while retrieving device information", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while retrieving device information")
         }
         return info.toString()
     }

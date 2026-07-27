@@ -1,8 +1,11 @@
 package fr.stp.presentation.component.base
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 import fr.stp.presentation.preview.ComponentPreview
@@ -22,7 +25,15 @@ fun CustomCard_Preview() {
         CustomCard(
             modifier = Modifier.fillMaxSize()
         ) {
-            Text("Content")
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "Card content",
+                    style = MaterialTheme.typography.bodySmall
+                )
+            }
         }
     }
 }

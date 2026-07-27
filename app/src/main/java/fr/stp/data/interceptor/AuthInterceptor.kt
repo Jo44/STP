@@ -169,8 +169,8 @@ class AuthInterceptor(
                     }
                 }
                 result
-            } catch (ex: Exception) {
-                logger.e(tag, "-> Error during token refresh", ex)
+            } catch (_: Exception) {
+                logger.e(tag, "-> Error during token refresh")
                 null
             }
         }

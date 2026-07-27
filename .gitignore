@@ -8,9 +8,8 @@
 /app/release/output-metadata.json
 /app/build.gradle.kts
 /app/proguard-rules.pro
+/app/src/main/res/values/config.xml
 /app/src/main/res/values/integers.xml
-/app/src/main/res/values/strings.xml
-/app/src/main/res/values-en/strings.xml
 /app/src/main/res/xml
 /build
 /gradle

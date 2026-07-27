@@ -10,6 +10,7 @@ package fr.stp.presentation.navigation
  * @since 24/05/2026
  */
 sealed class NavRoutes(val route: String) {
+
     // Splash
     data object Splash : NavRoutes("splash")
 
@@ -39,7 +40,7 @@ sealed class NavRoutes(val route: String) {
         // Bug report
         data object BugReport : NavRoutes("main/profile/bugreport")
 
-        // Routes for navigation bar
+        // Navigation bar routes
         val navBarRoutes = listOf(
             AroundMe.route,
             Collection.route,

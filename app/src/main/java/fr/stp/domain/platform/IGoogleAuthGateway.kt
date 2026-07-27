@@ -36,11 +36,4 @@ interface IGoogleAuthGateway {
      * @return Boolean
      */
     fun wasUserCanceled(): Boolean
-
-    /**
-     * Return failure reason for last sign-in attempt
-     *
-     * @return String
-     */
-    fun getLastFailureReason(): String
 }

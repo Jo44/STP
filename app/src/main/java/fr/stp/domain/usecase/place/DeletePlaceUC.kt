@@ -27,8 +27,8 @@ class DeletePlaceUC(
         logger.i(tag, "Deleting place [$placeId]")
         return try {
             placeRepository.deletePlace(placeId)
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while deleting place [$placeId]", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while deleting place [$placeId]")
             null
         }
     }

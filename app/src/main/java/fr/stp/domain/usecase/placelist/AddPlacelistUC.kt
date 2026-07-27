@@ -4,7 +4,7 @@ import fr.stp.domain.exception.FunctionalException
 import fr.stp.domain.model.resource.Placelist
 import fr.stp.domain.platform.ILogger
 import fr.stp.domain.platform.IQuotaLimits
-import fr.stp.domain.platform.IStringProvider
+import fr.stp.domain.platform.ILocalizer
 import fr.stp.domain.repository.IPlacelistRepository
 
 /**
@@ -18,7 +18,7 @@ class AddPlacelistUC(
     private val canAddPlacelistUC: CanAddPlacelistUC,
     private val placelistRepository: IPlacelistRepository,
     private val quotaLimits: IQuotaLimits,
-    private val stringProvider: IStringProvider,
+    private val stringProvider: ILocalizer,
     private val logger: ILogger
 ) {
     private val tag = "Add_Placelist_UC"
@@ -37,11 +37,8 @@ class AddPlacelistUC(
                 throw FunctionalException(stringProvider.maxPlacelist(limit))
             }
             placelistRepository.addPlacelist(placelist)
-        } catch (ex: FunctionalException) {
-            logger.i(tag, "Adding placelist failed : ${ex.message}", ex)
-            throw ex
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while adding placelist", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while adding placelist")
             null
         }
     }

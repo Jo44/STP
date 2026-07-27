@@ -1,8 +1,7 @@
 package fr.stp.domain.usecase.auth
 
-import fr.stp.domain.exception.UnknownException
+import fr.stp.data.exception.NotExistUserException
 import fr.stp.domain.platform.ILogger
-import fr.stp.domain.platform.IStringProvider
 import fr.stp.domain.platform.IUserPreference
 import fr.stp.domain.repository.IAuthRepository
 
@@ -15,7 +14,6 @@ import fr.stp.domain.repository.IAuthRepository
  */
 class GoogleLogInUC(
     private val authRepository: IAuthRepository,
-    private val stringProvider: IStringProvider,
     private val userPreference: IUserPreference,
     private val logger: ILogger
 ) {
@@ -28,13 +26,9 @@ class GoogleLogInUC(
      */
     suspend operator fun invoke(googleToken: String) {
         logger.i(tag, "Log in (via Google OAuth)")
-        try {
-            val user = authRepository.login(null, null, googleToken)
-                ?: throw UnknownException(stringProvider.unknownError())
-            logger.i(tag, "User [${user.name}] authenticated (via Google OAuth)")
-            userPreference.persistUser(user)
-        } catch (ex: Exception) {
-            logger.e(tag, "User authentication (via Google OAuth) failed", ex)
-        }
+        val user = authRepository.login(null, null, googleToken)
+            ?: throw NotExistUserException("User does not exist")
+        logger.i(tag, "User [${user.name}] authenticated (via Google OAuth)")
+        userPreference.persistUser(user)
     }
 }

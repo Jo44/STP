@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import fr.stp.presentation.style.DarkTransparent
 
 /**
  * Custom toast
@@ -36,7 +37,7 @@ fun CustomToast(
         contentAlignment = Alignment.BottomCenter
     ) {
         Surface(
-            color = Color.Black.copy(alpha = 0.3f),
+            color = DarkTransparent,
             shape = RoundedCornerShape(24.dp),
             modifier = Modifier.padding(horizontal = 32.dp)
         ) {

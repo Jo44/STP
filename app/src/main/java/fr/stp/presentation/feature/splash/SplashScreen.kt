@@ -122,8 +122,8 @@ fun SplashView(
         ) {
             // Logo
             Image(
-                painter = painterResource(id = R.drawable.logo_stp),
-                contentDescription = stringResource(R.string.splash_img),
+                painter = painterResource(R.drawable.logo_stp),
+                contentDescription = stringResource(R.string.splash_logo),
                 modifier = Modifier
                     .size(120.dp)
                     .align(Alignment.CenterHorizontally)

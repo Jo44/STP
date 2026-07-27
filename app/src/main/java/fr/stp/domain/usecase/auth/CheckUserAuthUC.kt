@@ -26,8 +26,8 @@ class CheckUserAuthUC(
         val authenticated = try {
             val refreshToken = userPreference.getRefreshToken()
             !refreshToken.isNullOrEmpty()
-        } catch (ex: Exception) {
-            logger.e(tag, "Error while checking user authentication", ex)
+        } catch (_: Exception) {
+            logger.e(tag, "Error while checking user authentication")
             false
         }
         if (authenticated) logger.i(tag, "User authenticated")

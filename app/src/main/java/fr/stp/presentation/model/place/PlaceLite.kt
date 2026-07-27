@@ -12,7 +12,9 @@ import fr.stp.domain.model.resource.Photo
  */
 data class PlaceLite(
     val summary: PlaceSummary,
+    val totalComments: Int,
     val rating: Float,
+    val totalPhotos: Int,
     val title: String,
     val description: String,
     val openingHours: String,
